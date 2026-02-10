@@ -1,5 +1,6 @@
+
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ChevronDown, ChevronRight, Download, FileText, Sparkles, Terminal } from 'lucide-react';
+import { ChevronDown, ChevronRight, Download, Sparkles, Terminal, ExternalLink } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -16,9 +17,21 @@ const Hero: React.FC = () => {
   ];
 
   const cvRoleOptions = [
-    { label: 'Software Engineer', filename: 'Mominur_Islam_Roby_Software_Engineer.pdf', description: 'Systems & Core Dev focus' },
-    { label: 'Frontend Developer', filename: 'Mominur_Islam_Roby_Frontend_Developer.pdf', description: 'UI/UX & Web Optimization' },
-    { label: 'AI/ML Specialist', filename: 'Mominur_Islam_Roby_AI_ML_Engineer.pdf', description: 'Data Science & AWS AI focus' },
+    { 
+      label: 'Software Engineer', 
+      url: 'https://drive.google.com/file/d/124VgKFf-iMfM8V4WIvBal2n5-JPsx60n/view?usp=drive_link', 
+      description: 'Systems & Core Dev focus' 
+    },
+    { 
+      label: 'Frontend Developer', 
+      url: 'https://drive.google.com/file/d/1teXNFdvgo4hvtIg35vJcM9yVPDH9sMZ6/view?usp=drive_link', 
+      description: 'UI/UX & Web Optimization' 
+    },
+    { 
+      label: 'AI/ML Specialist', 
+      url: 'https://drive.google.com/file/d/1HW9VXKPo0HP-ATZ2WfeqIdeoOTeo-AFO/view?usp=drive_link', 
+      description: 'Data Science & AWS AI focus' 
+    },
   ];
 
   useEffect(() => {
@@ -56,7 +69,7 @@ const Hero: React.FC = () => {
   return (
     <section 
       id="home" 
-      className="relative min-h-[85vh] md:min-h-screen flex flex-col justify-center items-center bg-transparent pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden px-4"
+      className="relative min-h-[85vh] md:min-h-screen flex flex-col justify-center items-center bg-transparent pt-12 pb-24 md:pt-20 md:pb-32 px-4"
       onMouseMove={handleMouseMove}
     >
       <div className="w-full relative z-10 flex flex-col items-center text-center">
@@ -77,10 +90,10 @@ const Hero: React.FC = () => {
             <div className="h-[1px] w-8 sm:w-10 bg-blue-500/20" />
           </motion.div>
 
-          {/* Typography Optimized for Mobile - Set to one line */}
+          {/* Typography Optimized for Mobile */}
           <motion.h1 
             style={{ x: moveX, y: moveY }}
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black font-display mb-8 tracking-tighter leading-[1] text-white select-none drop-shadow-sm whitespace-nowrap"
+            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black font-display mb-8 tracking-tighter leading-[1.1] sm:leading-[1] text-white select-none drop-shadow-sm whitespace-normal sm:whitespace-nowrap"
           >
             MOMINUR ISLAM <span className="bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400 bg-clip-text text-transparent">ROBY</span>
           </motion.h1>
@@ -113,12 +126,12 @@ const Hero: React.FC = () => {
             <span className="text-blue-400/60 font-medium"> intelligent logic</span> meets <span className="text-purple-400/60 font-medium">human-centric</span> design.
           </motion.p>
 
-          {/* Stackable Buttons for Mobile */}
+          {/* Stackable Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 relative z-30 w-full sm:w-auto max-w-sm sm:max-w-full mx-auto"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 relative z-40 w-full sm:w-auto max-w-sm sm:max-w-full mx-auto"
           >
             <Link to="/projects" className="w-full sm:w-auto">
               <motion.div 
@@ -135,7 +148,7 @@ const Hero: React.FC = () => {
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setIsCVMenuOpen(!isCVMenuOpen)}
-                className={`w-full sm:w-auto px-8 md:px-12 py-4 md:py-5 bg-white/5 backdrop-blur-xl hover:bg-white/10 rounded-2xl md:rounded-full font-bold text-base md:text-lg transition-all flex items-center justify-center gap-3 border border-white/10 min-w-[250px] md:min-w-[280px] group ${isCVMenuOpen ? 'border-blue-500/40 bg-white/10' : ''}`}
+                className={`w-full sm:w-auto px-8 md:px-12 py-4 md:py-5 bg-white/5 backdrop-blur-xl hover:bg-white/10 rounded-2xl md:rounded-full font-bold text-base md:text-lg transition-all flex items-center justify-center gap-3 border border-white/10 min-w-full sm:min-w-[280px] group ${isCVMenuOpen ? 'border-blue-500/40 bg-white/10' : ''}`}
               >
                 <Download size={20} className="text-blue-500" /> 
                 Get Resume 
@@ -145,10 +158,10 @@ const Hero: React.FC = () => {
               <AnimatePresence>
                 {isCVMenuOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: 15, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 15, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.98 }}
-                    className="absolute top-full left-0 right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 md:left-0 md:translate-x-0 bg-gray-950/95 backdrop-blur-3xl rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl z-[100] p-3 md:p-4 min-w-full sm:min-w-[340px] mt-2"
+                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 8, scale: 1 }}
+                    exit={{ opacity: 0, y: 5, scale: 0.98 }}
+                    className="absolute top-full left-0 right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 md:left-0 md:translate-x-0 bg-gray-950/98 backdrop-blur-3xl rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border border-white/10 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] z-[100] p-3 md:p-4 min-w-full sm:min-w-[320px] pointer-events-auto"
                   >
                     <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-blue-400 font-black mb-3 px-4 pt-2 border-b border-white/5 pb-3">
                       ATS-OPTIMIZED FORMATS
@@ -156,18 +169,20 @@ const Hero: React.FC = () => {
                     <div className="space-y-1">
                       {cvRoleOptions.map((opt) => (
                         <a
-                          key={opt.filename}
-                          href={`/${opt.filename}`}
-                          download={opt.filename}
+                          key={opt.label}
+                          href={opt.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           onClick={() => setIsCVMenuOpen(false)}
-                          className="w-full text-left px-4 py-3 hover:bg-white/5 rounded-xl md:rounded-3xl transition-all flex items-center justify-between group/item"
+                          className="w-full text-left px-4 py-3 hover:bg-white/5 rounded-xl md:rounded-2xl transition-all flex items-center justify-between group/item"
                         >
                           <div className="flex flex-col">
                             <span className="text-sm font-bold text-gray-200">{opt.label}</span>
                             <span className="text-[10px] text-gray-500 mt-0.5">{opt.description}</span>
                           </div>
                           <div className="p-2 bg-white/5 rounded-lg">
-                            <Download size={12} className="text-gray-400" />
+                            {/* Fixed missing ExternalLink icon */}
+                            <ExternalLink size={12} className="text-gray-400" />
                           </div>
                         </a>
                       ))}

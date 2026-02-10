@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar.tsx';
 import Footer from './components/Footer.tsx';
 import BackgroundEffect from './components/BackgroundEffect.tsx';
+import AIChatButton from './components/AIChatButton.tsx';
 
 // Pages
 import Home from './pages/Home.tsx';
@@ -58,6 +59,8 @@ const AppContent: React.FC = () => {
         </PageTransition>
       </main>
 
+      {/* Global Floating AI Chat Button */}
+      <AIChatButton />
       <Footer />
     </div>
   );

@@ -28,6 +28,7 @@ const AIChatButton: React.FC = () => {
     setIsLoading(true);
 
     try {
+      // Use process.env.API_KEY directly as per guidelines
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       const systemInstruction = `
         You are a highly professional AI agent representing Mominur Islam Roby's professional portfolio.
@@ -50,18 +51,19 @@ const AIChatButton: React.FC = () => {
         - Do not invent experience not listed here.
       `;
 
+      // Optimized generateContent call using gemini-3-flash-preview and config-based systemInstruction
       const response = await ai.models.generateContent({
         model: 'gemini-3-flash-preview',
-        contents: [
-          { role: 'user', parts: [{ text: `System context: ${systemInstruction}\nUser query: ${userMessage}` }] }
-        ],
+        contents: userMessage,
         config: { 
+          systemInstruction: systemInstruction,
           temperature: 0.7,
           topP: 0.95,
           topK: 64
         }
       });
 
+      // Directly access .text property from response object
       const aiText = response.text || "I'm sorry, I'm having trouble connecting to my knowledge base right now. Please try again or contact Roby directly!";
       setMessages(prev => [...prev, { role: 'assistant', text: aiText }]);
     } catch (error) {
